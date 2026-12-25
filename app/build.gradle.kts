@@ -17,6 +17,16 @@ android {
         versionCode = 1
         versionName = "1.0"
     }
+    // CI supplies one permanent key, so a new build installs over the old one and keeps its matches.
+    // Without it, Android's usual per-machine debug key is used.
+    System.getenv("SIGNING_KEYSTORE")?.let { keystore ->
+        signingConfigs.getByName("debug") {
+            storeFile = file(keystore)
+            storePassword = System.getenv("SIGNING_PASSWORD")
+            keyAlias = "crease"
+            keyPassword = System.getenv("SIGNING_PASSWORD")
+        }
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

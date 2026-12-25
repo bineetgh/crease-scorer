@@ -8,6 +8,11 @@ Offline Android scorer for T20, ODI and Test cricket. Kotlin, Compose and Room. 
 - **Command line:** `./gradlew :engine:test :app:assembleDebug`
 - **GitHub:** push to a repository. `.github/workflows/build.yml` tests the rules and attaches an APK to each run.
 
+### Signing
+
+CI signs with a permanent key from two repository secrets, `SIGNING_KEYSTORE_BASE64` and `SIGNING_PASSWORD`. The key is
+a PKCS12 file with the alias `crease`. Keep a backup: builds signed with a different key cannot update an installed app.
+
 ## Structure
 
 | Path | Purpose |
